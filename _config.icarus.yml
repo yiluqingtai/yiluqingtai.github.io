@@ -3,39 +3,37 @@ version: 5.1.0
 # Icarus theme variant, can be "default" or "cyberpunk"
 variant: default
 # Path or URL to the website's logo
-logo: https://avatars.githubusercontent.com/u/16957962?s=96&v=4
+logo: /img/avatar.png
 # Page metadata configurations
 head:
     # URL or path to the website's icon
-    favicon: https://avatars.githubusercontent.com/u/16957962?s=96&v=4
+    favicon: /img/avatar.png
     # Web application manifests configuration
     # https://developer.mozilla.org/en-US/docs/Web/Manifest
     manifest:
         # Name of the web application (default to the site title)
-        name: yiluqingtai
+        name: Yiluqingtai's Blog
         # The displayed name of the web application
         # when there is not enough space to display full name
         short_name: ylqt
         # The start URL of the web application
-        start_url: 
+        start_url: /
         # The default theme color for the application
-        theme_color: 
+        theme_color: '#3273dc'
         # A placeholder background color for the application page to display
         # before its stylesheet is loaded
-        background_color: 
+        background_color: '#f7f7f7'
         # The preferred display mode for the website
         display: standalone
         # Image files that can serve as application icons for different contexts
         icons:
             -
                 # The path to the image file
-                src: ''
+                src: /img/avatar.png
                 # A string containing space-separated image dimensions
-                sizes: ''
+                sizes: 192x192
                 # A hint as to the media type of the image
-                type: 
-    css:
-        - css/custom.css
+                type: image/png
     # Open Graph metadata
     # https://hexo.io/docs/helpers.html#open-graph
     open_graph:
@@ -102,7 +100,7 @@ head:
         # E.g., name=theme-color;content=#123456 => <meta name="theme-color" content="#123456">
         - ''
     # URL or path to the website's RSS atom.xml
-    rss: 
+    rss: /atom.xml
 # Page top navigation bar configurations
 navbar:
     # Navigation menu items
@@ -111,28 +109,25 @@ navbar:
         文章: /archives
         分类: /categories
         标签: /tags
-        # 关于: /about
+        关于: /about
     # Links to be shown on the right of the navigation bar
     links:
-        Download on GitHub:
+        GitHub:
             icon: fab fa-github
             url: https://github.com/yiluqingtai
-    full_width: true          
+    full_width: true
 # Page footer configurations
 footer:
     # Copyright text
-    copyright: © 2019
+    copyright: ''
     # Links to be shown on the right of the footer section
     links:
-        # Creative Commons:
-        #     icon: fab fa-creative-commons
-        #     url: https://creativecommons.org/
-        # Attribution 4.0 International:
-        #     icon: fab fa-creative-commons-by
-        #     url: https://creativecommons.org/licenses/by/4.0/
-        Download on GitHub:
+        GitHub:
             icon: fab fa-github
             url: https://github.com/yiluqingtai
+        RSS:
+            icon: fas fa-rss
+            url: /atom.xml
 # Article related configurations
 article:
     toc: true
@@ -168,10 +163,21 @@ search:
     index_pages: true
 # Comment plugin configurations
 # https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Comment/
+# 开启 GitHub 仓库 Discussions 后，在 https://giscus.app 获取 categoryId 即可取消注释启用：
 # comment:
-#     type: disqus
-#     # Disqus shortname
-#     shortname: ''
+#     type: giscus
+#     repo: yiluqingtai/yiluqingtai.github.io
+#     repoId: R_kgDOJtr0iw
+#     category: Announcements
+#     categoryId: ''
+#     mapping: pathname
+#     strict: false
+#     reactionsEnabled: true
+#     emitMetadata: false
+#     inputPosition: top
+#     theme: noborder_light
+#     lang: zh-CN
+#     lazy: true
 # Donate plugin configurations
 # https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Donation/
 # donates:
@@ -235,11 +241,11 @@ widgets:
         # Author name
         author: yiluqingtai
         # Author title
-        author_title: 
+        author_title: 技术笔记 · AI · 绿植与阅读
         # Author's current location
         location: 北京
         # URL or path to the avatar image
-        avatar: https://avatars.githubusercontent.com/u/16957962?s=96&v=4
+        avatar: /img/avatar.png
         # Whether show the rounded avatar image
         avatar_rounded: true
         # Email address for the Gravatar
@@ -248,21 +254,12 @@ widgets:
         follow_link: https://github.com/yiluqingtai
         # Links to be shown on the bottom of the profile widget
         social_links:
-            Github:
+            GitHub:
                 icon: fab fa-github
                 url: https://github.com/yiluqingtai
-            Facebook:
-                icon: fab fa-facebook
-                url: https://facebook.com
-            Twitter:
-                icon: fab fa-twitter
-                url: https://twitter.com
-            Dribbble:
-                icon: fab fa-dribbble
-                url: https://dribbble.com
             RSS:
                 icon: fas fa-rss
-                url: /
+                url: /atom.xml
     # Table of contents widget 
     -
         # Where should the widget be placed, left sidebar or right sidebar
@@ -344,7 +341,7 @@ widgets:
 # https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/
 plugins:
     # Enable page startup animations
-    animejs: true
+    animejs: false
     # Show the "back to top" button
     back_to_top: true
     # Baidu Analytics plugin settings
@@ -369,17 +366,12 @@ plugins:
         web_id: 
     # Alerting users about the use of cookies
     # https://www.osano.com/cookieconsent/
-    cookie_consent:
-        # The compliance type. Can be "info", "opt-in", or "opt-out"
-        type: info
-        # Theme of the popup. Can be "block", "edgeless", or "classic"
-        theme: edgeless
-        # Whether the popup should stay static regardless of the page scrolls
-        static: false
-        # Where on the screen the consent popup should display
-        position: bottom-left
-        # URL to your site's cookie policy
-        policyLink: https://www.cookiesandyou.com/
+    # cookie_consent:
+    #     type: info
+    #     theme: edgeless
+    #     static: false
+    #     position: bottom-left
+    #     policyLink: https://www.cookiesandyou.com/
     # Enable the lightGallery and Justified Gallery plugins
     gallery: true
     # Google Analytics plugin settings

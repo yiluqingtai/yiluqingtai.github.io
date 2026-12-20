@@ -3,7 +3,7 @@ name: Hexo Auto Deploy
 on:
   push:
     branches:
-      - source  # 只有当推送的分支是 source 时才触发。你可以根据你的源码分支名修改
+      - source
 
 jobs:
   build:
@@ -11,19 +11,18 @@ jobs:
 
     steps:
     - name: Checkout source
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       with:
-        submodules: true # 如果你的主题是 git clone 来的，这行很重要
+        submodules: true
 
     - name: Setup Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v4
       with:
-        node-version: '22' # 指定 Node 版本
+        node-version: '22'
+        cache: 'npm'
 
     - name: Install dependencies
-      run: |
-        npm install -g hexo-cli
-        npm install
+      run: npm ci
 
     - name: Setup SSH
       env:
@@ -38,6 +37,6 @@ jobs:
       run: |
         git config --global user.name "yiluqingtai"
         git config --global user.email "yiluqingtai@gmail.com"
-        hexo clean
-        hexo generate --list-posts
-        hexo deploy
+        npx hexo clean
+        npx hexo generate --list-posts
+        npx hexo deploy

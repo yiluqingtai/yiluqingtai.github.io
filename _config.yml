@@ -1,11 +1,11 @@
 title: Yiluqingtai's Blog
-subtitle: ''
-description: ''
-keywords: null
+subtitle: '技术实践、AI 与生活观察'
+description: 'Yiluqingtai 的个人博客，记录工程实践、AI 应用、大数据、室内绿植与阅读思考。'
+keywords: '技术博客, AI, Docker, 大数据, ROS2, 室内绿植, 阅读笔记'
 author: yiluqingtai
 language: zh-CN
 timezone: Asia/Shanghai
-url: https://yiluqingtai.github.io/
+url: https://yiluqingtai.github.io
 permalink: ':year/:month/:day/:title/'
 permalink_defaults: null
 pretty_urls:
@@ -18,7 +18,8 @@ archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: ':lang'
-skip_render: null
+skip_render:
+  - robots.txt
 new_post_name: ':title.md'
 default_layout: post
 titlecase: false
@@ -27,7 +28,7 @@ external_link:
   field: site
   exclude: ''
 filename_case: 0
-render_drafts: true
+render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
@@ -60,6 +61,18 @@ include: null
 exclude: null
 ignore: null
 theme: icarus
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: false
+  order_by: -date
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
 deploy:
   type: git
   repo: git@github.com:yiluqingtai/yiluqingtai.github.io.git

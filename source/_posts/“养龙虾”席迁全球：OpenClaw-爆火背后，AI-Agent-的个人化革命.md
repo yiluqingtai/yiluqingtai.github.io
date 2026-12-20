@@ -6,7 +6,7 @@ tags:
 - AI智能体
 - 开源项目
 - 自动化
-title: “养龙虾”席迁全球：OpenClaw 爆火背后，AI Agent 的个人化革命
+title: “养龙虾”席卷全球：OpenClaw 爆火背后，AI Agent 的个人化革命
 toc: true
 ---
 
